@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm Light Atelier Ramp (Unslop) */
+  --bg-page: #f7f4ee;
+  --bg-plate: #fdfbf7;
+  --bg-raised: #efe9df;
+
+  /* Three ink roles */
+  --ink-primary: #1f1b16;
+  --ink-secondary: #5e554a;
+  --ink-muted: #6e655a;
+
+  /* Structural hairlines */
+  --hairline: rgba(31, 27, 22, 0.08);
+  --hairline-strong: rgba(31, 27, 22, 0.16);
+
+  /* Single surgical accent (WCAG AA >= 4.5:1 with #fdfbf7) */
+  --accent: #b84318;
+  --accent-hover: #9f3812;
+  --accent-ink: #fdfbf7;
+
+  /* Semantic */
+  --positive: #16a34a;
+  --negative: #dc2626;
+
+  /* Shadows (Light ramp: subtle, neutral, no colored glows) */
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-float: 0 8px 24px rgba(31, 27, 22, 0.06);
+
+  /* Motion */
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-menu: 200ms;
+  --duration-enter: 360ms;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-plate: var(--bg-plate);
+  --color-raised: var(--bg-raised);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+/* Tabular figures for folio indices, dates, and counts */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -48px;
+  left: 16px;
+  z-index: 100;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: var(--ink-primary);
+  color: var(--bg-plate);
+  font-size: 14px;
+  font-weight: 500;
+  transition: top var(--duration-fast) var(--ease-atelier);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Architectural hairline utilities */
+.hairline-border {
+  border: 1px solid var(--hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+/* Spatial perspective container */
+.spatial-perspective {
+  perspective: 1200px;
+  perspective-origin: 50% 45%;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
