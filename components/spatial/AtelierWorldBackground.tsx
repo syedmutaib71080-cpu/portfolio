@@ -36,11 +36,6 @@ const FRAGMENT_SHADER = `
     return mix(b, a, h) - k * h * (1.0 - h);
   }
 
-  float sdTorus(vec3 p, vec2 t) {
-    vec2 q = vec2(length(p.xz) - t.x, p.y);
-    return length(q) - t.y;
-  }
-
   float sdBox(vec3 p, vec3 b) {
     vec3 q = abs(p) - b;
     return length(max(q, 0.0)) + min(max(q.x, max(q.y, q.z)), 0.0);
@@ -49,7 +44,7 @@ const FRAGMENT_SHADER = `
   vec3 getCursorWorld(vec2 roXY, vec2 offset) {
     vec2 aspect = u_resolution.xy / min(u_resolution.x, u_resolution.y);
     vec2 cursorUv = u_mouse * 0.5 * aspect + offset;
-    return vec3(roXY + cursorUv * 2.65, 0.15);
+    return vec3(roXY + cursorUv * 2.7, 0.15);
   }
 
   float computeRippleField(vec3 p) {
@@ -57,66 +52,76 @@ const FRAGMENT_SHADER = `
     for (int i = 0; i < 3; i++) {
       float age = u_ripples[i].z;
       if (age >= 0.0 && age < 2.8) {
-        float radius = age * 2.35;
+        float radius = age * 2.25;
         float dist = length(p.xy - u_ripples[i].xy);
-        float band = exp(-pow((dist - radius) * 2.4, 2.0));
-        float decay = exp(-age * 1.55) * u_ripples[i].w;
-        float wave = sin((dist - radius) * 9.5);
-        disp += band * decay * wave * 0.17;
+        float band = exp(-pow((dist - radius) * 2.3, 2.0));
+        float decay = exp(-age * 1.5) * u_ripples[i].w;
+        float wave = sin((dist - radius) * 8.5);
+        disp += band * decay * wave * 0.13;
       }
     }
     return disp;
   }
 
+  // Living Architecture SDF: folded mineral shell, layered copper planes, recessed monolith
   // Returns vec3(distance, materialId, energyIntensity)
   vec3 mapScene(vec3 p, vec3 cursorWorld) {
-    // Localized cursor-reactive fluid warp with spatial falloff
     vec3 toCursor = p - cursorWorld;
     float cDist = length(toCursor);
-    float cursorFalloff = exp(-cDist * cDist * 1.35) * u_pointer_active;
-    float fluidWave = sin(cDist * 6.5 - u_time * 2.8);
-    vec3 warpedP = p + normalize(toCursor + vec3(0.0001)) * cursorFalloff * (0.12 + 0.08 * u_velocity) * fluidWave;
+    float cursorFalloff = exp(-cDist * cDist * 1.25) * u_pointer_active;
+    float spatialWave = sin(cDist * 5.2 - u_time * 2.2);
 
-    // Flowing twisted architectural ribbon with scroll-driven twist & idle fluid evolution
-    vec3 p1 = warpedP;
-    p1.xy *= rot(0.35 + u_scroll * 0.72 + u_mouse.x * 0.14 * u_pointer_active);
-    p1.yz *= rot(0.25 + u_time * 0.13 + u_mouse.y * 0.12 * u_pointer_active);
-    p1.xz *= rot(p1.y * (0.45 + u_scroll * 0.52) + sin(u_time * 0.24) * 0.35);
-    float ribbon = sdTorus(p1, vec2(1.45, 0.26));
-    ribbon += 0.075 * sin(p1.x * 3.0 + u_time * 0.42) * sin(p1.z * 2.5 - u_time * 0.22);
-    ribbon += 0.035 * cos(p1.y * 2.6 + u_time * 0.31);
+    // Localized architectural flex near cursor without rotating the entire scene
+    vec3 localP = p + normalize(toCursor + vec3(0.0001)) * cursorFalloff * (0.08 + 0.06 * u_velocity) * spatialWave;
 
-    // Interlocking orbital ring with scroll-based depth & tilt evolution
-    vec3 p2 = warpedP - vec3(-0.35 + u_scroll * 0.22, 0.15 - u_scroll * 0.12, -0.2 + u_scroll * 0.28);
-    p2.xz *= rot(-0.65 - u_time * 0.11 + u_mouse.x * 0.18 * u_pointer_active);
-    p2.xy *= rot(1.05 + u_scroll * 0.58);
-    float ring = sdTorus(p2, vec2(1.85, 0.085));
+    // 1. Folded sculptural mineral shell (cantilevered folded plane)
+    vec3 p1 = localP - vec3(0.12, 0.05, 0.0);
+    p1.xy *= rot(-0.28 + u_scroll * 0.36 + sin(u_time * 0.11) * 0.05);
+    p1.yz *= rot(0.32 + cos(u_time * 0.09) * 0.04 + cursorFalloff * 0.12 * u_mouse.y);
+    // Architectural fold along X + gentle curvature
+    p1.z += 0.24 * abs(p1.x) - 0.14 * sin(p1.y * 1.35 + u_time * 0.18 + u_scroll * 1.2);
+    float shell = sdBox(p1, vec3(1.52, 0.96, 0.09)) - 0.045;
+    // Fine architectural fluting detail
+    shell += 0.006 * sin(p1.y * 24.0 + p1.x * 4.0);
 
-    // Floating chamfered architectural monolith in deeper space
-    vec3 p3 = p - vec3(1.55 - u_scroll * 0.25, -0.85 + u_scroll * 0.3, -1.65 + u_scroll * 0.35);
-    p3.xy *= rot(0.4 + u_time * 0.08 + u_scroll * 0.32);
-    p3.yz *= rot(-0.3 + u_mouse.y * 0.14 * u_pointer_active);
-    float monolith = sdBox(p3, vec3(0.42, 0.95, 0.28)) - 0.06;
+    // 2. Layered interlocking metallic/copper planes
+    vec3 p2 = localP - vec3(-0.22 + u_scroll * 0.26, -0.18 + u_scroll * 0.16, 0.22 - u_scroll * 0.18);
+    p2.xz *= rot(0.62 - u_scroll * 0.28 + cursorFalloff * 0.15 * u_mouse.x);
+    p2.xy *= rot(0.42 + sin(u_time * 0.1) * 0.04);
+    float bladeA = sdBox(p2, vec3(1.22, 0.26, 0.045)) - 0.025;
 
-    float d = smin(ribbon, ring, 0.3);
-    float matId = (ribbon < ring) ? 1.0 : 2.0;
+    vec3 p2b = localP - vec3(0.38 - u_scroll * 0.18, 0.42 - u_scroll * 0.22, -0.32);
+    p2b.xz *= rot(-0.48 + u_scroll * 0.22);
+    p2b.yz *= rot(0.28 + cos(u_time * 0.08) * 0.04);
+    float bladeB = sdBox(p2b, vec3(0.95, 0.2, 0.04)) - 0.02;
+    float copperPlanes = smin(bladeA, bladeB, 0.18);
+
+    // 3. Deeper recessed architectural monolith with negative-space aperture
+    vec3 p3 = p - vec3(1.05 - u_scroll * 0.22, -0.35 + u_scroll * 0.24, -1.35 + u_scroll * 0.28);
+    p3.xy *= rot(0.18 + u_scroll * 0.18);
+    p3.yz *= rot(-0.18 + sin(u_time * 0.07) * 0.03);
+    float outerMonolith = sdBox(p3, vec3(0.74, 1.32, 0.24)) - 0.05;
+    float innerAperture = sdBox(p3 - vec3(-0.08, 0.1, 0.0), vec3(0.32, 0.68, 0.4)) - 0.03;
+    float monolith = max(outerMonolith, -innerAperture);
+
+    float d = smin(shell, copperPlanes, 0.12);
+    float matId = (shell < copperPlanes) ? 1.0 : 2.0;
 
     if (monolith < d) {
       d = monolith;
       matId = 3.0;
     }
 
-    // Apply localized liquid attraction/displacement & propagating click ripples
     float rippleDisp = computeRippleField(p);
-    float cursorDisp = -cursorFalloff * (0.11 + 0.07 * u_velocity * (0.5 + 0.5 * fluidWave));
+    float cursorDisp = -cursorFalloff * (0.075 + 0.045 * u_velocity * (0.5 + 0.5 * spatialWave));
     d += cursorDisp + rippleDisp;
 
-    float energy = clamp(cursorFalloff * (0.65 + 0.35 * u_velocity) + abs(rippleDisp) * 5.0, 0.0, 1.0);
+    float energy = clamp(cursorFalloff * (0.55 + 0.45 * u_velocity) + abs(rippleDisp) * 5.5, 0.0, 1.0);
     return vec3(d, matId, energy);
   }
 
   vec3 calcNormal(vec3 p, vec3 cursorWorld) {
-    const float h = 0.0028;
+    const float h = 0.0026;
     const vec2 k = vec2(1.0, -1.0);
     return normalize(
       k.xyy * mapScene(p + k.xyy * h, cursorWorld).x +
@@ -126,99 +131,122 @@ const FRAGMENT_SHADER = `
     );
   }
 
+  // Lightweight 2-tap ambient occlusion for architectural crevice depth
+  float calcAO(vec3 pos, vec3 nor, vec3 cursorWorld) {
+    float occ = 0.0;
+    float sca = 1.0;
+    for (int i = 0; i < 2; i++) {
+      float h = 0.08 + 0.18 * float(i);
+      float d = mapScene(pos + h * nor, cursorWorld).x;
+      occ += (h - d) * sca;
+      sca *= 0.55;
+    }
+    return clamp(1.0 - 1.6 * occ, 0.22, 1.0);
+  }
+
   void main() {
     vec2 uv = (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.x, u_resolution.y);
 
-    // Asymmetrical composition: shift sculpture right on desktop, centered-upper on mobile
+    // Asymmetrical composition: place structure right on desktop, centered-upper on mobile
     vec2 offset = mix(vec2(-0.42, -0.02), vec2(0.0, -0.18), u_is_mobile);
     vec2 pUv = uv + offset;
 
-    // Deep multi-tone atmospheric backdrop: petrol blue, deep jade, aubergine
-    vec3 colPetrol = vec3(0.035, 0.11, 0.18);
-    vec3 colJade   = vec3(0.03, 0.15, 0.14);
-    vec3 colAuberg = vec3(0.14, 0.055, 0.18);
-    float idleShift = sin(u_time * 0.16) * 0.06;
-    vec3 bg = mix(colPetrol, colJade, smoothstep(-0.6, 0.8, v_uv.x - v_uv.y * 0.4 + idleShift));
-    bg = mix(bg, colAuberg, smoothstep(0.15, 0.95, v_uv.y * 0.65 + u_scroll * 0.35));
+    // Deep obsidian, petrol blue, jade & muted aubergine atmospheric backdrop
+    vec3 colObsidian = vec3(0.025, 0.055, 0.09);
+    vec3 colPetrol   = vec3(0.035, 0.11, 0.18);
+    vec3 colJade     = vec3(0.03, 0.14, 0.135);
+    vec3 colAuberg   = vec3(0.12, 0.05, 0.16);
+    float idleShift = sin(u_time * 0.12) * 0.05;
+    vec3 bg = mix(colObsidian, colPetrol, smoothstep(-0.4, 0.8, v_uv.x - v_uv.y * 0.3 + idleShift));
+    bg = mix(bg, colJade, smoothstep(0.2, 0.95, v_uv.x * 0.8 + 0.1));
+    bg = mix(bg, colAuberg, smoothstep(0.25, 1.0, v_uv.y * 0.6 + u_scroll * 0.32));
 
-    // Restrained camera orbit; primary interaction is surface deformation rather than camera tilt
+    // Subtle Z-axis parallax on scroll; restrained pointer parallax
     vec3 ro = vec3(
-      u_mouse.x * 0.18 * u_pointer_active,
-      u_mouse.y * 0.14 * u_pointer_active - u_scroll * 0.25,
-      4.4 - u_scroll * 0.38
+      u_mouse.x * 0.14 * u_pointer_active,
+      u_mouse.y * 0.11 * u_pointer_active - u_scroll * 0.22,
+      4.55 - u_scroll * 0.42
     );
     vec3 rd = normalize(vec3(pUv, -1.55));
     vec3 cursorWorld = getCursorWorld(ro.xy, offset);
 
-    // Raymarch (36 steps max desktop, 28 steps mobile for thermal/battery efficiency)
+    // Raymarch (36 steps max desktop, 28 steps mobile)
     float t = 0.0;
     float matId = 0.0;
     float energy = 0.0;
+    float minDist = 1.0;
     bool hit = false;
     for (int i = 0; i < 36; i++) {
       if (u_is_mobile > 0.5 && i >= 28) break;
       vec3 pos = ro + rd * t;
       vec3 res = mapScene(pos, cursorWorld);
-      if (res.x < 0.0032) {
+      minDist = min(minDist, res.x);
+      if (res.x < 0.003) {
         hit = true;
         matId = res.y;
         energy = res.z;
         break;
       }
-      t += res.x * 0.9;
+      t += res.x * 0.88;
       if (t > 9.5) break;
     }
 
     vec3 col = bg;
 
+    // Restrained volumetric-style edge scatter near architectural silhouettes
+    float scatter = exp(-minDist * 5.2) * 0.11;
+    col += vec3(0.08, 0.26, 0.3) * scatter * (1.0 - smoothstep(0.0, 0.55, 1.0 - v_uv.x) * (1.0 - u_is_mobile));
+
     if (hit) {
       vec3 pos = ro + rd * t;
       vec3 nor = calcNormal(pos, cursorWorld);
       vec3 viewDir = normalize(ro - pos);
+      float ao = calcAO(pos, nor, cursorWorld);
 
-      // Material base colors: Deep Jade, Muted Copper, Dark Petrol
-      vec3 matJade   = vec3(0.04, 0.24, 0.22);
-      vec3 matCopper = vec3(0.55, 0.26, 0.14);
-      vec3 matPetrol = vec3(0.06, 0.16, 0.26);
-      vec3 baseCol = (matId < 1.5) ? matJade : (matId < 2.5 ? matCopper : matPetrol);
+      // Architectural materials: Mineral Jade-Slate, Brushed Muted Copper, Deep Obsidian-Petrol
+      vec3 matMineral = vec3(0.045, 0.19, 0.185);
+      vec3 matCopper  = vec3(0.52, 0.25, 0.14);
+      vec3 matPetrol  = vec3(0.045, 0.12, 0.2);
+      vec3 baseCol = (matId < 1.5) ? matMineral : (matId < 2.5 ? matCopper : matPetrol);
 
-      // Key light 1: Warm Muted Copper (gentle idle drift + pointer response)
+      // Key light 1: Warm architectural grazing light
       vec3 l1Dir = normalize(vec3(
-        1.8 + sin(u_time * 0.2) * 0.25 + u_mouse.x * 0.75 * u_pointer_active,
-        1.4 + cos(u_time * 0.17) * 0.2 - u_mouse.y * 0.55 * u_pointer_active,
-        2.2
+        1.7 + sin(u_time * 0.15) * 0.2 + u_mouse.x * 0.65 * u_pointer_active,
+        1.5 + cos(u_time * 0.13) * 0.18 - u_mouse.y * 0.45 * u_pointer_active,
+        2.1
       ));
       float diff1 = max(dot(nor, l1Dir), 0.0);
       vec3 h1 = normalize(l1Dir + viewDir);
-      float spec1 = pow(max(dot(nor, h1), 0.0), 28.0);
+      float specPow1 = (matId > 1.5 && matId < 2.5) ? 38.0 : 22.0;
+      float spec1 = pow(max(dot(nor, h1), 0.0), specPow1);
 
-      // Key light 2: Controlled Cyan-Jade reflection
-      vec3 l2Dir = normalize(vec3(-2.0 - u_mouse.x * 0.5 * u_pointer_active, -1.0, 1.6));
+      // Key light 2: Cool cyan-slate fill
+      vec3 l2Dir = normalize(vec3(-1.9 - u_mouse.x * 0.4 * u_pointer_active, -0.9, 1.7));
       float diff2 = max(dot(nor, l2Dir), 0.0);
       vec3 h2 = normalize(l2Dir + viewDir);
-      float spec2 = pow(max(dot(nor, h2), 0.0), 36.0);
+      float spec2 = pow(max(dot(nor, h2), 0.0), 32.0);
 
-      // Fresnel rim light: Violet -> Cyan transition, subtly energized on deformation/ripple
-      float fresnel = pow(1.0 - max(dot(nor, viewDir), 0.0), 3.2);
-      vec3 rimCol = mix(vec3(0.45, 0.24, 0.85), vec3(0.13, 0.82, 0.92), 0.5 + 0.5 * nor.x);
+      // Controlled Fresnel architectural edge highlight
+      float fresnel = pow(1.0 - max(dot(nor, viewDir), 0.0), 3.4);
+      vec3 rimCol = mix(vec3(0.36, 0.22, 0.68), vec3(0.14, 0.72, 0.82), 0.5 + 0.5 * nor.x);
 
-      vec3 copperLight = vec3(0.88, 0.48, 0.26);
-      vec3 cyanLight   = vec3(0.16, 0.78, 0.85);
+      vec3 copperLight = vec3(0.84, 0.46, 0.25);
+      vec3 cyanLight   = vec3(0.15, 0.72, 0.8);
 
-      col = baseCol * (0.28 + 0.72 * diff1)
-          + copperLight * spec1 * 0.48
-          + cyanLight * (diff2 * 0.32 + spec2 * 0.55)
-          + rimCol * fresnel * (0.72 + energy * 0.22);
+      col = (baseCol * (0.24 + 0.74 * diff1) * ao)
+          + copperLight * spec1 * 0.44 * ao
+          + cyanLight * (diff2 * 0.28 + spec2 * 0.46) * ao
+          + rimCol * fresnel * (0.62 + energy * 0.26);
 
-      // Distance atmospheric blend back into petrol/aubergine depth
-      float fog = smoothstep(2.5, 8.8, t);
+      // Atmospheric depth blend
+      float fog = smoothstep(2.6, 8.8, t);
       col = mix(col, bg, fog);
     }
 
-    // Localized editorial readability scrims: calm left zone on desktop, lower reading zone on mobile
-    float leftScrim = (1.0 - u_is_mobile) * smoothstep(0.58, 0.0, v_uv.x) * 0.42;
-    float mobileScrim = u_is_mobile * smoothstep(0.85, 0.15, v_uv.y) * 0.34;
-    col = mix(col, vec3(0.022, 0.048, 0.078), max(leftScrim, mobileScrim));
+    // Editorial readability scrims: calm left zone on desktop, lower reading zone on mobile
+    float leftScrim = (1.0 - u_is_mobile) * smoothstep(0.58, 0.0, v_uv.x) * 0.44;
+    float mobileScrim = u_is_mobile * smoothstep(0.85, 0.15, v_uv.y) * 0.36;
+    col = mix(col, vec3(0.02, 0.044, 0.072), max(leftScrim, mobileScrim));
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -338,7 +366,6 @@ export function AtelierWorldBackground() {
       const h = Math.max(1, window.innerHeight);
       return {
         x: (clientX / w - 0.5) * 2,
-        // Flip Y to match gl_FragCoord (bottom-up)
         y: (0.5 - clientY / h) * 2,
       };
     };
@@ -355,8 +382,8 @@ export function AtelierWorldBackground() {
       const cursorUvX = ndc.x * 0.5 * aspectX + offsetX;
       const cursorUvY = ndc.y * 0.5 * aspectY + offsetY;
       return {
-        x: currentX * 0.18 * currentActive + cursorUvX * 2.65,
-        y: currentY * 0.14 * currentActive - currentScroll * 0.25 + cursorUvY * 2.65,
+        x: currentX * 0.14 * currentActive + cursorUvX * 2.7,
+        y: currentY * 0.11 * currentActive - currentScroll * 0.22 + cursorUvY * 2.7,
       };
     };
 
@@ -380,7 +407,7 @@ export function AtelierWorldBackground() {
 
     const resize = () => {
       isMobileViewport = window.innerWidth < 768;
-      // Cap DPR for integrated Intel GPU & mobile efficiency
+      // Cap DPR for integrated GPUs & mobile thermal efficiency
       const dpr = isMobileViewport
         ? 1.0
         : Math.min(window.devicePixelRatio || 1, 1.35);
@@ -405,10 +432,10 @@ export function AtelierWorldBackground() {
       const ndc = toNdc(e.clientX, e.clientY);
       const dx = ndc.x - targetX;
       const dy = ndc.y - targetY;
-      const speed = Math.min(1, Math.hypot(dx, dy) * 5.0);
+      const speed = Math.min(1, Math.hypot(dx, dy) * 4.5);
       targetX = ndc.x;
       targetY = ndc.y;
-      targetActive = e.pointerType === "touch" ? 0.85 : 1.0;
+      targetActive = e.pointerType === "touch" ? 0.8 : 1.0;
       targetVelocity = Math.max(targetVelocity, speed);
     };
 
@@ -418,7 +445,6 @@ export function AtelierWorldBackground() {
 
     const onPointerDown = (e: PointerEvent) => {
       if (reducedMotion) return;
-      // Trigger ripple on background/non-control interactions so UI clicks remain crisp
       const el = e.target as HTMLElement | null;
       if (el?.closest("a, button, input, textarea, select, [role='button']")) {
         return;
@@ -426,14 +452,14 @@ export function AtelierWorldBackground() {
       const ndc = toNdc(e.clientX, e.clientY);
       targetX = ndc.x;
       targetY = ndc.y;
-      targetActive = e.pointerType === "touch" ? 0.85 : 1.0;
+      targetActive = e.pointerType === "touch" ? 0.8 : 1.0;
 
       const worldPos = clientToWorldPlane(e.clientX, e.clientY);
       ripples[nextRippleIdx] = {
         x: worldPos.x,
         y: worldPos.y,
         startTime: performance.now(),
-        strength: e.pointerType === "touch" ? 0.85 : 1.0,
+        strength: e.pointerType === "touch" ? 0.8 : 1.0,
       };
       nextRippleIdx = (nextRippleIdx + 1) % ripples.length;
     };
@@ -450,15 +476,14 @@ export function AtelierWorldBackground() {
         return;
       }
 
-      // Cap at ~60fps smoothly to keep integrated GPUs and mobile devices cool
       if (now - lastFrameTime >= 16) {
         lastFrameTime = now;
-        currentX += (targetX - currentX) * 0.075;
-        currentY += (targetY - currentY) * 0.075;
-        currentActive += (targetActive - currentActive) * 0.06;
-        currentVelocity += (targetVelocity - currentVelocity) * 0.12;
-        targetVelocity *= 0.86;
-        currentScroll += (targetScroll - currentScroll) * 0.07;
+        currentX += (targetX - currentX) * 0.065;
+        currentY += (targetY - currentY) * 0.065;
+        currentActive += (targetActive - currentActive) * 0.055;
+        currentVelocity += (targetVelocity - currentVelocity) * 0.1;
+        targetVelocity *= 0.85;
+        currentScroll += (targetScroll - currentScroll) * 0.065;
         renderFrame(now);
       }
 
