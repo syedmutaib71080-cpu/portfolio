@@ -1,38 +1,24 @@
 # Project Status — Syed Mutaib Portfolio
 
 ## Current Phase
-- **Phases 0–20.3:** COMPLETE
-- **Phase 21: Atelier Public Deployment & Launch** — **Prepared & Verified Locally; Not Deployed (awaiting owner GitHub/Vercel authorization)**
-- **Deployment Platform:** **Vercel Hobby (Free Tier)** *(recommended)*
-- **Deployment Status:** **Not deployed / not provisioned**
-- **Public URL:** **None yet** *(pending owner Git push & Vercel import)*
+- **Phases 0–21.1:** COMPLETE (Live production deployment verified at `https://portfolio-ten-jet-t3yya2hvun.vercel.app/`)
+- **Phase 22: Atelier Interactive Sculptural Environment ("Liquid Matter")** — **COMPLETE (Local Build & QA Verified; Not Re-Deployed)**
+- **Deployment Status:** Live at `https://portfolio-ten-jet-t3yya2hvun.vercel.app/` (Phase 21 build); Phase 22 changes are verified locally and await owner Git commit/push to deploy.
 
-## Phase 21: Launch Preparation & Production Readiness
-- **Canonical / Sitemap URL Resolution (`lib/site-url.ts`, `app/layout.tsx`, `app/sitemap.ts`):**
-  - Added `getPublicSiteUrl()` resolving `NEXT_PUBLIC_SITE_URL` → `https://$VERCEL_PROJECT_PRODUCTION_URL` → `https://$VERCEL_URL` → `http://localhost:3000`.
-  - Ensures temporary `*.vercel.app` deployments emit valid `https://` canonical, Open Graph, JSON-LD, and sitemap URLs even before a custom domain or `NEXT_PUBLIC_SITE_URL` is configured.
-- **Deployment & Rollback Runbook (`docs/DEPLOYMENT.md`):**
-  - Documented Vercel Free Tier (Hobby) setup, required public env (`NEXT_PUBLIC_SITE_URL`) vs. optional isolated CMS env (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `ADMIN_EMAIL`), manual Git + Vercel steps, post-deploy verification, and Instant Rollback.
-- **CMS Isolation:**
-  - Public routes (`/`, `/work`, `/work/[slug]`, `/websites`, `/about`, `/contact`) read from `lib/data/cms-public.ts` with automatic static fallback to `lib/data/*.ts` when Supabase is unconfigured.
-  - Admin routes fail closed without Supabase/admin session (`307` → `/admin/login`, `401` on `/api/admin/upload`).
-- **Git & Secrets Audit:**
-  - Branch `main` at baseline commit `6a9851c` (`chore: initial portfolio baseline (phases 0-16)`) with Phase 17–21 changes ready to commit; no Git remote configured; no `.env` or `.env.local` committed; `.gitignore` excludes `.env*`, `.next/`, `.vercel/`, `*.pem`, `*.key`.
+## Phase 22: Liquid Matter Interactive Shader Upgrade
+- **Files Modified:**
+  - `components/spatial/AtelierWorldBackground.tsx`
+- **Shader Architecture & Interaction Mechanics:**
+  - **Localized Cursor-Reactive Surface Deformation:** Added `getCursorWorld`, `u_pointer_active`, and `u_velocity` uniforms to warp and displace the SDF surface locally around the cursor ray plane (`exp(-cDist * cDist * 1.35)`) with smooth exponential interpolation and velocity-weighted fluid wave modulation, rather than relying on camera tilt.
+  - **Propagating Click/Tap Ripples:** Added a 3-slot ripple ring buffer (`u_ripples[3]`) triggered on background/non-control `pointerdown` events (`computeRippleField`), propagating 3D SDF shockwaves outward (`age * 2.35`) with natural exponential decay (`exp(-age * 1.55)`) and Fresnel rim energy highlights.
+  - **Continuous Idle & Scroll-Driven Evolution:** Retained organic idle fluid undulation and light drift while enhancing scroll-driven twist, orbital separation, and monolith depth (`u_scroll`).
+  - **Touch, Visibility & Performance Safeguards:** Added passive touch movement/tap ripple support that relaxes on `pointerup`/`pointercancel` without blocking vertical scrolling; capped mobile raymarch iterations to `28` (vs `36` desktop); kept DPR caps (`1.0` mobile, `1.35` desktop); paused `requestAnimationFrame` on `visibilitychange` (`hidden`); listened to `prefers-reduced-motion: reduce` changes; and triggered immediate `renderFrame` on `resize` to prevent 1-frame buffer clears.
 
 ## Verification Results (Executed after Final Edit)
 - `npm run typecheck` (`tsc --noEmit`): **PASS** (0 errors)
 - `npm run lint` (`next lint`): **PASS** (0 warnings, 0 errors)
-- Clean `npm run build` (after removing `.next`): **PASS** (all 22 routes built; `/` `132 kB` First Load JS; `/work/localfit` & `/work/tablevision-ai` SSG; `/robots.txt`, `/sitemap.xml`, `/icon.svg` included)
+- Clean `npm run build` (after removing `.next`): **PASS** (all 22 routes built; `/` `132 kB` First Load JS)
 - `npm run test:security` (`SERVER_URL=http://localhost:3000` against `npm run start`): **PASS** (unit validation checks + all 16 live HTTP security, header, route, `/robots.txt`, and `/sitemap.xml` checks)
-- `http://localhost:3000/icon.svg`: **PASS** (HTTP `200`)
-
-## Remaining Blockers & Owner Actions
-1. **Owner Authorization / Hosting Setup (Deployment Blocker):**
-   - No `vercel` CLI session or Git remote is configured in this workspace. Commit Phase 17–21 changes, push `main` to GitHub, and import the repo into Vercel Hobby Free Tier per `docs/DEPLOYMENT.md`.
-2. **Optional Owner Content / CMS Follow-ups (Non-blocking for public launch):**
-   - Verify WhatsApp/Instagram handles (`/contact`), LocalFit tech stack & live/GitHub URLs, and optional Skills (`/about`) in `docs/OWNER_REVIEW.md`.
-   - Provision Supabase + set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `ADMIN_EMAIL` later only if/when activating the private `/admin` CMS.
-
-## Final Launch Readiness
-- **Static Public Launch Readiness:** **~99%** (codebase, assets, SEO routes, security headers, and `docs/DEPLOYMENT.md` are verified; only owner GitHub push + Vercel import remain).
-- **CMS-Backed Production Readiness:** **~80%** (admin routes fail closed and static fallback works; live Supabase provisioning/RLS/storage deferred per Phase 21 scope).
+- **Browser QA (`http://localhost:3000` across Desktop `1440×900`, Tablet `768×1024`, Mobile `390×844`):**
+  - `0` console/WebGL errors, `0` failed network requests (`0/50`), `0px` horizontal overflow across all tested viewports (`1424.67px` desktop, `752.67px` tablet, `374.67px` mobile), smooth vertical scrolling after mobile tap, and crisp readability.
+  - *Note:* `prefers-reduced-motion: reduce` live emulation and WebGL-disabled fallback were not directly emulated in `webview_browser` due to `page.emulateMedia()` API limits (verified by code inspection and static build).
