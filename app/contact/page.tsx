@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Instagram, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Mail, MessageCircle } from "lucide-react";
 import { getPublicContactData } from "@/lib/data/cms-public";
 import { SpatialPlate } from "@/components/spatial/SpatialPlate";
 
@@ -12,7 +12,11 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const contact = await getPublicContactData();
-  const { whatsapp, secondaryChannels, projectLinks } = contact;
+  const { whatsapp, secondaryChannels, github, projectLinks } = contact;
+  const activeSocialChannels = [
+    ...secondaryChannels.filter((channel) => Boolean(channel.href)),
+    github,
+  ];
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 py-10 md:px-8 md:py-16">
@@ -43,7 +47,19 @@ export default async function ContactPage() {
           plateClassName="space-y-6"
         >
           <div className="flex items-center gap-2.5 text-ink-muted">
-            <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+            {whatsapp.href ? (
+              <a
+                href={whatsapp.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open WhatsApp chat with Syed Mutaib (${whatsapp.displayValue})`}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] bg-raised text-ink hairline-border transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+              </a>
+            ) : (
+              <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+            )}
             <h2 className="text-[20px] font-medium text-ink">
               {whatsapp.label}
             </h2>
@@ -59,9 +75,10 @@ export default async function ContactPage() {
                 href={whatsapp.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Message Syed Mutaib on WhatsApp (opens in new tab)"
-                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-accent px-5 text-[14px] font-medium text-accent-ink transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover active:scale-[0.98]"
+                aria-label={`Message Syed Mutaib on WhatsApp (${whatsapp.displayValue}, opens in new tab)`}
+                className="inline-flex h-11 items-center gap-2 rounded-[8px] bg-accent px-5 text-[14px] font-medium text-accent-ink transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98]"
               >
+                <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
                 <span>Message on WhatsApp</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
@@ -69,16 +86,7 @@ export default async function ContactPage() {
                 {whatsapp.displayValue}
               </span>
             </div>
-          ) : (
-            <div className="rounded-[12px] bg-raised p-4 hairline-border space-y-1">
-              <p className="font-mono text-[12px] text-ink-muted">
-                {whatsapp.placeholderNote}
-              </p>
-              <p className="text-[14px] text-ink-secondary">
-                {whatsapp.displayValue}
-              </p>
-            </div>
-          )}
+          ) : null}
         </SpatialPlate>
 
         {/* Right: Instagram, Optional Email & Project Links */}
@@ -88,63 +96,62 @@ export default async function ContactPage() {
               02 — Social &amp; direct links
             </p>
             <div className="divide-y divide-[var(--hairline)] hairline-t hairline-b">
-              {secondaryChannels.map((channel) => (
-                <div key={channel.id} className="py-4 space-y-2">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 text-ink">
-                      {channel.kind === "instagram" ? (
-                        <Instagram
-                          size={16}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-ink-muted"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <Mail
-                          size={16}
-                          strokeWidth={1.5}
-                          className="shrink-0 text-ink-muted"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="text-[15px] font-medium">
-                        {channel.label}
-                      </span>
-                    </div>
+              {activeSocialChannels.map((channel) => {
+                const isExternal =
+                  channel.kind === "instagram" || channel.kind === "github";
+                return (
+                  <div key={channel.id} className="py-4 space-y-2">
+                    <a
+                      href={channel.href ?? "#"}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      aria-label={`Open ${channel.label} (${channel.displayValue}, opens in new tab)`}
+                      className="group flex items-center justify-between gap-3 rounded-[8px] px-2 py-1.5 -mx-2 transition-colors duration-150 hover:bg-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <div className="flex items-center gap-2.5 text-ink">
+                        {channel.kind === "instagram" ? (
+                          <Instagram
+                            size={16}
+                            strokeWidth={1.5}
+                            className="shrink-0 text-ink-muted transition-colors duration-150 group-hover:text-ink"
+                            aria-hidden="true"
+                          />
+                        ) : channel.kind === "github" ? (
+                          <Github
+                            size={16}
+                            strokeWidth={1.5}
+                            className="shrink-0 text-ink-muted transition-colors duration-150 group-hover:text-ink"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Mail
+                            size={16}
+                            strokeWidth={1.5}
+                            className="shrink-0 text-ink-muted transition-colors duration-150 group-hover:text-ink"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="text-[15px] font-medium">
+                          {channel.label}
+                        </span>
+                      </div>
 
-                    {channel.href ? (
-                      <a
-                        href={channel.href}
-                        target={
-                          channel.kind === "instagram" ? "_blank" : undefined
-                        }
-                        rel={
-                          channel.kind === "instagram"
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        aria-label={`Open ${channel.label}`}
-                        className="inline-flex h-11 md:h-9 items-center gap-1.5 rounded-[8px] bg-plate px-3 text-[13px] font-medium text-ink hairline-border transition-colors duration-150 hover:bg-raised"
-                      >
+                      <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-plate px-3 py-1.5 text-[13px] font-medium text-ink hairline-border transition-colors duration-150 group-hover:bg-page">
                         <span>{channel.displayValue}</span>
                         <ArrowUpRight
-                          size={16}
+                          size={15}
                           strokeWidth={1.5}
                           aria-hidden="true"
                         />
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[12px] text-ink-muted">
-                        {channel.placeholderNote}
                       </span>
-                    )}
-                  </div>
+                    </a>
 
-                  <p className="pl-6 text-[13px] leading-5 text-ink-secondary">
-                    {channel.href ? channel.description : channel.displayValue}
-                  </p>
-                </div>
-              ))}
+                    <p className="pl-6 text-[13px] leading-5 text-ink-secondary">
+                      {channel.description}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

@@ -1,4 +1,4 @@
-export type ContactKind = "whatsapp" | "instagram" | "email" | "project";
+export type ContactKind = "whatsapp" | "instagram" | "email" | "github" | "project";
 
 export interface ContactDestination {
   id: string;
@@ -32,32 +32,41 @@ export const CONTACT_CONTENT = {
     id: "contact-whatsapp",
     label: "WhatsApp",
     kind: "whatsapp" as const,
-    href: null as string | null,
-    displayValue: "[Placeholder — awaiting verified WhatsApp number]",
+    href: "https://wa.me/919986804087" as string | null,
+    displayValue: "+91 99868 04087",
     description:
       "Primary direct channel for project inquiries, collaborations, and quick conversations.",
-    placeholderNote: "Awaiting verified WhatsApp number or wa.me link",
+    placeholderNote: "",
   } satisfies ContactDestination,
   secondaryChannels: [
     {
       id: "contact-instagram",
       label: "Instagram",
       kind: "instagram",
-      href: null,
-      displayValue: "[Placeholder — awaiting verified Instagram handle]",
+      href: "https://instagram.com/muzxxb",
+      displayValue: "@muzxxb",
       description: "Updates, visual work, and personal brand presence.",
-      placeholderNote: "Awaiting verified Instagram URL",
+      placeholderNote: "",
     },
     {
       id: "contact-email",
       label: "Email",
       kind: "email",
       href: null,
-      displayValue: "[Placeholder — awaiting verified email address]",
+      displayValue: "",
       description: "Optional direct email once provided.",
-      placeholderNote: "Awaiting verified email",
+      placeholderNote: "",
     },
   ] satisfies ContactDestination[],
+  github: {
+    id: "contact-github",
+    label: "GitHub",
+    kind: "github" as const,
+    href: "https://github.com/syedmutaib71080-cpu/portfolio",
+    displayValue: "syedmutaib71080-cpu/portfolio",
+    description: "Source repository for the Atelier portfolio.",
+    placeholderNote: "",
+  } satisfies ContactDestination,
   projectLinks: [
     {
       id: "link-localfit",

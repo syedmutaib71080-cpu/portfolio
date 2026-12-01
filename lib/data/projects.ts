@@ -151,9 +151,9 @@ export const PORTFOLIO_PROJECTS: readonly PortfolioProject[] = [
     },
     links: {
       live: {
-        label: "Live website",
-        url: null,
-        placeholderNote: "Prototype — no public URL",
+        label: "Live demo",
+        url: "https://tablevision-ai-staging.netlify.app/",
+        placeholderNote: "Staging prototype",
       },
       github: {
         label: "GitHub repository",

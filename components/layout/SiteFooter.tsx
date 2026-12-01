@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Github, Instagram, MessageCircle } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -35,6 +36,38 @@ export function SiteFooter() {
           >
             Contact
           </Link>
+
+          <span className="hidden h-3.5 w-px bg-[var(--hairline)] sm:inline-block" aria-hidden="true" />
+
+          <div className="flex items-center gap-3">
+            <a
+              href="https://wa.me/919986804087"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp (+91 99868 04087)"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-ink-muted transition-colors duration-150 hover:bg-plate hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <MessageCircle size={15} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+            <a
+              href="https://instagram.com/muzxxb"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram (@muzxxb)"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-ink-muted transition-colors duration-150 hover:bg-plate hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Instagram size={15} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/syedmutaib71080-cpu/portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub repository (syedmutaib71080-cpu/portfolio)"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-ink-muted transition-colors duration-150 hover:bg-plate hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <Github size={15} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

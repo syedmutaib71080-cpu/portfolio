@@ -117,6 +117,18 @@ export default async function HomePage() {
           <p className="font-mono text-[12px] text-ink-muted">
             Status: Publicly deployed for testing
           </p>
+
+          <div className="pt-1">
+            <a
+              href="https://localfit-qg9g.netlify.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-plate px-4 text-[13px] font-medium text-ink hairline-border transition-colors duration-150 hover:bg-raised"
+            >
+              <span>Live demo</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="lg:col-span-7">
@@ -181,7 +193,7 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <div className="pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/work/tablevision-ai"
                 data-cursor="explore"
@@ -190,6 +202,17 @@ export default async function HomePage() {
                 <span>Inspect TableVision AI</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </Link>
+              {tableVision.links.live.url && (
+                <a
+                  href={tableVision.links.live.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-[8px] bg-raised px-4 text-[13px] font-medium text-ink-secondary hairline-border transition-colors duration-150 hover:text-ink"
+                >
+                  <span>Live demo</span>
+                  <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                </a>
+              )}
             </div>
           </div>
         </section>

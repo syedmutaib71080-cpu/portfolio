@@ -219,7 +219,7 @@ export function ProjectLedger({ projects }: ProjectLedgerProps) {
                       ))}
                     </div>
 
-                    <div className="pt-2">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
                       <Link
                         href={`/work/${activeProject.slug}`}
                         className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-ink px-4 text-[13px] font-medium text-plate transition-colors duration-150 hover:bg-ink/90"
@@ -231,6 +231,21 @@ export function ProjectLedger({ projects }: ProjectLedgerProps) {
                           aria-hidden="true"
                         />
                       </Link>
+                      {activeProject.links.live.url && (
+                        <a
+                          href={activeProject.links.live.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-raised px-3.5 text-[13px] font-medium text-ink hairline-border transition-colors duration-150 hover:bg-page"
+                        >
+                          <span>Live demo</span>
+                          <ArrowUpRight
+                            size={15}
+                            strokeWidth={1.5}
+                            aria-hidden="true"
+                          />
+                        </a>
+                      )}
                     </div>
                   </m.div>
                 </AnimatePresence>

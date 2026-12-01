@@ -86,9 +86,9 @@ export const HOME_CONTENT = {
   contactTeaser: {
     folio: "03 — Direct contact",
     heading: "Start a conversation",
-    body: "Reach out directly via WhatsApp or Instagram once verified contact links are added.",
-    whatsappLabel: "WhatsApp [Placeholder]",
-    instagramLabel: "Instagram [Placeholder]",
+    body: "Reach out directly via WhatsApp or Instagram.",
+    whatsappLabel: "WhatsApp (+91 99868 04087)",
+    instagramLabel: "Instagram (@muzxxb)",
     href: "/contact",
   },
 } as const;

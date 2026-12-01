@@ -87,12 +87,12 @@ export const LOCALFIT_CASE_STUDY: ProjectCaseStudy = {
   challenges:
     "Key challenges included regional food awareness limitations, cumbersome nutrition tracking flows, fragmented fitness and health workflows, and building a secure backend architecture with thorough testing.",
   honestLimitations:
-    "Outcome: LocalFit is publicly deployed and currently available for testing. No commercial or user-volume metrics are claimed. Verified live/repository URLs and verified technology stack details are not yet added.",
+    "Outcome: LocalFit is publicly deployed and currently available for testing. No commercial or user-volume metrics are claimed.",
   links: {
     live: {
-      label: "Live website",
-      url: null,
-      placeholderNote: "Publicly deployed for testing (URL pending)",
+      label: "Live demo",
+      url: "https://localfit-qg9g.netlify.app/",
+      placeholderNote: "Publicly deployed for testing",
     },
     github: {
       label: "GitHub repository",

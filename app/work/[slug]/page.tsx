@@ -114,7 +114,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </span>
             )}
 
-            {project.links.github.url ? (
+            {project.links.github.url && (
               <a
                 href={project.links.github.url}
                 target="_blank"
@@ -124,11 +124,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <span>{project.links.github.label}</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
-            ) : (
-              <span className="inline-flex h-11 md:h-9 items-center rounded-[8px] bg-raised px-4 font-mono text-[12px] text-ink-muted hairline-border">
-                {project.links.github.label}:{" "}
-                {project.links.github.placeholderNote}
-              </span>
             )}
           </div>
         </div>
