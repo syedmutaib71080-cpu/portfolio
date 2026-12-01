@@ -28,10 +28,12 @@ export const ABOUT_PROFILE: AboutProfile = {
   folio: "03 — About & skills",
   headline: "Learning, building & exploring software",
   intro:
-    "I am Syed Mutaib — focused on artificial intelligence, software development, and building practical digital products.",
+    "I'm a developer interested in artificial intelligence, software engineering and building practical digital products.",
   journeyHeading: "The journey so far",
   journeyBody: [
-    "[Placeholder — final personal biography will be written after our discovery interview, covering how you started learning, what motivates you to build, and where you are headed.]",
+    "I'm a developer interested in artificial intelligence, software engineering and building practical digital products. I enjoy turning ideas into working projects, experimenting with new technologies and using AI-assisted development tools to accelerate my learning and development process.",
+    "My experience includes developing web applications, experimenting with computer vision, integrating AI capabilities and working through the challenges of building and testing real software systems.",
+    "I'm continuously learning, exploring new technologies and working toward building more advanced AI-driven products.",
   ],
   focusAreas: [
     {
@@ -59,7 +61,7 @@ export const ABOUT_PROFILE: AboutProfile = {
 
 /**
  * Dynamic skills list.
- * Intentionally empty until Syed Mutaib provides verified skills or adds them in the Phase 10 CMS.
+ * Intentionally empty (per content integration scope: Skills section not populated in this task).
  */
 export const SKILLS_DATA: readonly SkillItem[] = [];
 

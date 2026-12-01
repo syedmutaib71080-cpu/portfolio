@@ -61,7 +61,7 @@ export default async function AboutPage() {
           </div>
         </SpatialPlate>
 
-        <div className="space-y-4 lg:col-span-5">
+        <div className="space-y-4 rounded-[12px] bg-plate/70 backdrop-blur-[4px] p-6 hairline-border lg:col-span-5">
           <p className="font-mono text-[12px] leading-4 text-ink-muted tabular">
             02 — Focus areas
           </p>

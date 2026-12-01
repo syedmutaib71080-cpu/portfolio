@@ -105,6 +105,7 @@ export function ProjectLedger({ projects }: ProjectLedgerProps) {
                 <Link
                   key={project.id}
                   href={`/work/${project.slug}`}
+                  data-cursor="open"
                   onMouseEnter={() => setFocusedSlug(project.slug)}
                   onFocus={() => setFocusedSlug(project.slug)}
                   className={`group block rounded-[8px] px-3 py-5 -mx-3 transition-colors duration-150 ${
@@ -175,13 +176,13 @@ export function ProjectLedger({ projects }: ProjectLedgerProps) {
                     className="space-y-4"
                   >
                     {activeProject.coverImage.url ? (
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-raised hairline-border">
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[10px] bg-page hairline-border">
                         <Image
                           src={activeProject.coverImage.url}
                           alt={activeProject.coverImage.alt}
                           fill
                           sizes="(max-width: 1280px) 40vw, 480px"
-                          className="object-cover"
+                          className="object-contain"
                         />
                       </div>
                     ) : (

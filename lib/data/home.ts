@@ -17,7 +17,7 @@ export const HOME_CONTENT = {
   folio: "00 — Syed Mutaib",
   headline: "Building software, AI tools & digital products",
   intro:
-    "I am Syed Mutaib — a learner and builder exploring artificial intelligence, web software, and practical product creation.",
+    "I'm a developer interested in artificial intelligence, software engineering and building practical digital products.",
   primaryAction: {
     label: "Explore LocalFit",
     href: "/work/localfit",
@@ -32,24 +32,24 @@ export const HOME_CONTENT = {
     layers: [
       {
         id: "01",
-        label: "Product overview",
+        label: "Dashboard overview",
         summary:
-          "[Placeholder — awaiting verified LocalFit overview and primary desktop product screenshot.]",
-        assetStatus: "Awaiting screenshot",
+          "Unified health dashboard bringing daily nutrition, calories, macros, and workout activity together with Coastal Uttara Kannada food awareness.",
+        assetStatus: "Screenshot ready",
       },
       {
         id: "02",
-        label: "Core workflow",
+        label: "AI Food Scanner",
         summary:
-          "[Placeholder — awaiting verified LocalFit user flow and mobile interface capture.]",
-        assetStatus: "Awaiting flow asset",
+          "AI food photo scanning designed to make logging everyday regional meals faster and less cumbersome.",
+        assetStatus: "Screenshot ready",
       },
       {
         id: "03",
-        label: "Technical notes",
+        label: "AI Nutrition Assistant",
         summary:
-          "[Placeholder — awaiting verified LocalFit architecture, stack, and engineering decisions.]",
-        assetStatus: "Awaiting details",
+          "AI nutrition assistant supporting healthier lifestyle decisions tailored to local coastal cuisine.",
+        assetStatus: "Screenshot ready",
       },
     ] satisfies HomeLayerItem[],
   },
@@ -58,28 +58,28 @@ export const HOME_CONTENT = {
       index: "01",
       title: "LocalFit",
       category: "Featured product",
-      status: "Awaiting verified assets",
+      status: "Publicly deployed for testing",
       href: "/work/localfit",
     },
     {
       index: "02",
       title: "TableVision AI",
-      category: "AI project",
-      status: "In archive",
+      category: "AI",
+      status: "Working prototype",
       href: "/work/tablevision-ai",
     },
     {
       index: "03",
       title: "Websites & experiments",
       category: "Web development",
-      status: "Showcase",
+      status: "3 demo links",
       href: "/websites",
     },
   ] satisfies SelectedWorkItem[],
   aboutTeaser: {
     folio: "02 — Journey",
-    heading: "Learning by building real software",
-    body: "[Placeholder — final About narrative will be written after our discovery interview, covering your journey into AI, software development, and product creation.]",
+    heading: "Learning, experimenting & building real software",
+    body: "My experience includes developing web applications, experimenting with computer vision, integrating AI capabilities and working through the challenges of building and testing real software systems.",
     ctaLabel: "About Syed Mutaib",
     href: "/about",
   },

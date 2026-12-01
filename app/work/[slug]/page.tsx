@@ -50,6 +50,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   const related = getRelatedProjects(project.slug);
+  const accentClass =
+    project.slug === "localfit"
+      ? "text-positive"
+      : project.slug === "tablevision-ai"
+        ? "text-[#22d3ee]"
+        : "text-accent";
 
   return (
     <article className="mx-auto max-w-[1440px] px-6 py-10 md:px-8 md:py-16">
@@ -57,6 +63,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       <div className="mb-8">
         <Link
           href="/work"
+          data-cursor="view"
           className="inline-flex h-11 md:h-9 items-center gap-2 rounded-[8px] px-3 -ml-3 text-[14px] text-ink-secondary transition-colors duration-150 hover:bg-raised hover:text-ink"
         >
           <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -67,12 +74,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* Editorial Header */}
       <header className="grid grid-cols-1 gap-8 pb-10 hairline-b lg:grid-cols-12 lg:items-end">
         <div className="space-y-4 lg:col-span-7">
-          <p className="font-mono text-[12px] leading-4 text-ink-muted tabular">
+          <p className={`font-mono text-[12px] leading-4 tabular ${accentClass}`}>
             {project.isFeatured ? "01 — Featured case study" : project.category}
             {" · "}
             {project.dateLabel}
           </p>
-          <h1 className="font-serif text-[44px] leading-[1.02] tracking-[-0.025em] text-ink md:text-[64px] md:tracking-[-0.03em]">
+          <h1 className="font-serif text-[48px] leading-[0.98] tracking-[-0.03em] text-ink md:text-[72px]">
             {project.title}
           </h1>
           <p className="max-w-[40rem] text-[18px] leading-7 text-ink-secondary">
@@ -177,9 +184,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {project.caseStudy && (
         <section
           aria-label="Context and product decisions"
-          className="grid grid-cols-1 gap-8 hairline-t py-10 md:grid-cols-12 md:py-12"
+          className="grid grid-cols-1 gap-6 hairline-t py-10 md:grid-cols-12 md:py-12"
         >
-          <div className="space-y-3 md:col-span-6">
+          <div className="space-y-3 rounded-[12px] bg-plate/70 backdrop-blur-[4px] p-6 hairline-border md:col-span-6">
             <p className="font-mono text-[12px] text-ink-muted tabular">
               01 — Context &amp; problem
             </p>
@@ -191,7 +198,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </p>
           </div>
 
-          <div className="space-y-3 md:col-span-6">
+          <div className="space-y-3 rounded-[12px] bg-plate/70 backdrop-blur-[4px] p-6 hairline-border md:col-span-6">
             <p className="font-mono text-[12px] text-ink-muted tabular">
               02 — Approach &amp; decisions
             </p>
@@ -208,9 +215,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       {/* Technology & Challenges */}
       <section
         aria-label="Technology and challenges"
-        className="grid grid-cols-1 gap-8 hairline-t py-10 md:grid-cols-12 md:py-12"
+        className="grid grid-cols-1 gap-6 hairline-t py-10 md:grid-cols-12 md:py-12"
       >
-        <div className="space-y-4 md:col-span-5">
+        <div className="space-y-4 rounded-[12px] bg-plate/70 backdrop-blur-[4px] p-6 hairline-border md:col-span-5">
           <p className="font-mono text-[12px] text-ink-muted tabular">
             03 — Verified technology
           </p>
@@ -218,7 +225,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             {project.techStack.map((item) => (
               <span
                 key={item}
-                className="inline-flex h-8 items-center rounded-[6px] bg-plate px-3 font-mono text-[12px] text-ink-secondary hairline-border"
+                className="inline-flex h-8 items-center rounded-[6px] bg-raised px-3 font-mono text-[12px] text-ink-secondary hairline-border"
               >
                 {item}
               </span>
@@ -227,7 +234,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
 
         {project.caseStudy && (
-          <div className="space-y-4 md:col-span-7">
+          <div className="space-y-4 rounded-[12px] bg-plate/70 backdrop-blur-[4px] p-6 hairline-border md:col-span-7">
             <p className="font-mono text-[12px] text-ink-muted tabular">
               04 — Challenges &amp; honest status
             </p>

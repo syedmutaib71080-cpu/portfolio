@@ -57,7 +57,7 @@ export function LocalFitWalkthrough({
       {/* Step tabs */}
       <div
         role="tablist"
-        aria-label="LocalFit walkthrough steps"
+        aria-label={`${projectTitle} walkthrough steps`}
         onKeyDown={handleKeyDown}
         className="flex flex-wrap items-center gap-2"
       >
@@ -110,13 +110,13 @@ export function LocalFitWalkthrough({
             {/* Media / honest placeholder frame */}
             <div className="lg:col-span-7">
               {current.imageUrl ? (
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[8px] bg-plate hairline-border">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px] bg-plate hairline-border">
                   <Image
                     src={current.imageUrl}
                     alt={current.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 720px"
-                    className="object-cover"
+                    className="object-contain"
                     priority={activeIndex === 0}
                   />
                 </div>

@@ -82,7 +82,7 @@ export default async function ContactPage() {
         </SpatialPlate>
 
         {/* Right: Instagram, Optional Email & Project Links */}
-        <div className="space-y-8 lg:col-span-5">
+        <div className="space-y-8 rounded-[12px] bg-plate/70 backdrop-blur-[4px] p-6 hairline-border lg:col-span-5">
           <div className="space-y-4">
             <p className="font-mono text-[12px] leading-4 text-ink-muted tabular">
               02 — Social &amp; direct links

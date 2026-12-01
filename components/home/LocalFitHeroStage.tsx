@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
@@ -7,6 +8,21 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { atelierTransition } from "@/lib/motion";
 import type { HomeLayerItem } from "@/lib/data/home";
 import { SpatialPlate } from "@/components/spatial/SpatialPlate";
+
+const HERO_LAYER_IMAGES: Record<string, { src: string; alt: string }> = {
+  "01": {
+    src: "/images/localfit/01-dashboard-overview.webp",
+    alt: "LocalFit unified health dashboard overview",
+  },
+  "02": {
+    src: "/images/localfit/03-ai-food-scan-review.webp",
+    alt: "LocalFit AI Food Scanner meal review",
+  },
+  "03": {
+    src: "/images/localfit/02-ai-nutrition-assistant.webp",
+    alt: "LocalFit AI Nutrition Assistant",
+  },
+};
 
 interface LocalFitHeroStageProps {
   title: string;
@@ -24,6 +40,7 @@ export function LocalFitHeroStage({
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const current = layers[activeIndex];
+  const currentImg = HERO_LAYER_IMAGES[current.id];
 
   const handleStep = useCallback(
     (delta: number, moveFocus = false) => {
@@ -58,7 +75,7 @@ export function LocalFitHeroStage({
       interactive
       plateClassName="flex flex-col gap-5"
     >
-      {/* Layer tabs (keyboard arrow + click) */}
+      {/* Layer tabs */}
       <div
         role="tablist"
         aria-label="LocalFit showcase layers"
@@ -82,8 +99,8 @@ export function LocalFitHeroStage({
               onClick={() => setActiveIndex(idx)}
               className={`inline-flex h-11 md:h-9 items-center gap-2 rounded-[8px] px-3.5 md:px-3 text-[13px] transition-colors duration-150 ${
                 selected
-                  ? "bg-ink font-medium text-plate"
-                  : "bg-raised text-ink-secondary hover:text-ink"
+                  ? "bg-ink font-medium text-page"
+                  : "bg-raised text-ink-secondary hairline-border hover:text-ink"
               }`}
             >
               <span className="font-mono text-[12px] tabular opacity-80">
@@ -95,53 +112,55 @@ export function LocalFitHeroStage({
         })}
       </div>
 
-      {/* Layered Z-depth stage */}
+      {/* Z-depth visual stage with real LocalFit screenshot */}
       <div
         id={`hero-panel-${current.id}`}
         role="tabpanel"
         aria-labelledby={`hero-tab-${current.id}`}
-        className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[12px] bg-raised p-6 hairline-border md:min-h-[300px]"
+        className="relative overflow-hidden rounded-[10px] bg-raised p-4 hairline-border md:p-5"
       >
-        {/* Subtle depth back-plate */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none mx-auto mb-3 h-2 w-[92%] rounded-t-[8px] bg-plate/60 hairline-border"
-        />
-
         <AnimatePresence mode="wait">
           <m.div
             key={current.id}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={atelierTransition}
-            className="flex flex-1 flex-col justify-between gap-6 rounded-[10px] bg-plate p-5 hairline-border shadow-[var(--shadow-sm)]"
+            className="space-y-4"
           >
-            <div className="flex items-center justify-between gap-3">
+            {currentImg && (
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px] bg-page hairline-border">
+                <Image
+                  src={currentImg.src}
+                  alt={currentImg.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 720px"
+                  className="object-contain"
+                  priority={activeIndex === 0}
+                />
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div className="flex items-center gap-2 text-ink-muted">
-                <Layers size={16} strokeWidth={1.5} aria-hidden="true" />
-                <span className="font-mono text-[12px] tabular">
-                  {title} / {current.id}
+                <Layers size={15} strokeWidth={1.5} aria-hidden="true" />
+                <span className="text-[15px] font-medium text-ink">
+                  {current.label}
                 </span>
               </div>
-              <span className="rounded-[4px] bg-raised px-2 py-1 font-mono text-[12px] text-ink-muted">
+              <span className="font-mono text-[12px] text-positive">
                 {current.assetStatus}
               </span>
             </div>
 
-            <div className="space-y-2">
-              <h2 className="text-[18px] font-medium text-ink">
-                {current.label}
-              </h2>
-              <p className="max-w-[46ch] text-[14px] leading-5 text-ink-secondary">
-                {current.summary}
-              </p>
-            </div>
+            <p className="max-w-[54ch] text-[14px] leading-5 text-ink-secondary">
+              {current.summary}
+            </p>
           </m.div>
         </AnimatePresence>
       </div>
 
-      {/* Stage footer: step controls (touch-friendly) + case study link */}
+      {/* Stage footer */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-2">
           <button
@@ -164,7 +183,8 @@ export function LocalFitHeroStage({
 
         <Link
           href={caseStudyHref}
-          className="inline-flex h-9 items-center gap-1.5 rounded-[8px] px-3 text-[13px] font-medium text-ink transition-colors duration-150 hover:bg-raised"
+          data-cursor="explore"
+          className="inline-flex h-11 md:h-9 items-center gap-1.5 rounded-[8px] bg-accent px-4 text-[13px] font-medium text-accent-ink transition-colors duration-150 hover:bg-accent-hover"
         >
           <span>Open LocalFit case study</span>
           <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />

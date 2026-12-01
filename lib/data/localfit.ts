@@ -36,53 +36,63 @@ export const LOCALFIT_CASE_STUDY: ProjectCaseStudy = {
   slug: "localfit",
   folio: "01 — Featured case study",
   title: "LocalFit",
-  subtitle: "Primary featured project in Syed Mutaib's portfolio.",
-  status: "Awaiting verified details & product assets",
+  subtitle:
+    "AI-powered health and fitness platform designed for people in Coastal Uttara Kannada.",
+  status: "Publicly deployed for testing",
   overview:
-    "[Placeholder — awaiting verified LocalFit overview describing what the product is and who it is built for.]",
+    "LocalFit is an AI-powered health and fitness platform designed for people in Coastal Uttara Kannada. It helps users track their daily nutrition, monitor calories and macros, record workouts, and make healthier lifestyle decisions with AI-powered assistance. Built with regional food awareness in mind, LocalFit aims to make nutrition and fitness tracking more practical for people whose everyday meals are rooted in local coastal cuisine.",
   problem:
-    "[Placeholder — awaiting verified problem statement explaining the core user need LocalFit addresses.]",
+    "Existing fitness platforms often lack context for regional Indian cuisines, making it difficult for people in Coastal Uttara Kannada to accurately and conveniently track their everyday meals. Nutrition tracking can also be unnecessarily complicated, while calorie tracking, workouts and health monitoring are frequently fragmented across different tools. LocalFit was conceived to bring these experiences together in a single, AI-assisted platform tailored to regional food habits and everyday fitness.",
   approach:
-    "[Placeholder — awaiting verified product decisions, development journey, and architectural choices.]",
+    "Built through iterative development, AI-assisted workflows, implementation, review and testing. Core capabilities include AI-powered regional food intelligence, nutrition and macro tracking, AI food photo scanning, an AI nutrition assistant, workout and activity tracking, and a unified health dashboard. Next priority: expanding the regional food database to cover more Coastal Karnataka dishes and enabling users to describe meals in their own words for AI nutritional estimation.",
   walkthrough: [
     {
       id: "01",
-      title: "Product introduction",
+      title: "Dashboard overview",
       caption:
-        "[Placeholder — awaiting primary desktop screenshot and caption of LocalFit's main experience.]",
-      imageUrl: null,
-      imageAlt: "LocalFit primary interface placeholder",
-      assetNote: "Awaiting desktop screenshot (PNG/WebP)",
+        "Unified health dashboard bringing daily nutrition, calories, macros, and workout activity together in one place.",
+      imageUrl: "/images/localfit/01-dashboard-overview.webp",
+      imageAlt: "LocalFit unified health dashboard overview",
+      assetNote: "",
     },
     {
       id: "02",
-      title: "Core user flow",
+      title: "AI Food Scanner",
       caption:
-        "[Placeholder — awaiting walkthrough screenshot showing LocalFit's key user interaction.]",
-      imageUrl: null,
-      imageAlt: "LocalFit core workflow placeholder",
-      assetNote: "Awaiting workflow capture",
+        "AI food photo scanning designed to make logging everyday regional meals faster and less cumbersome.",
+      imageUrl: "/images/localfit/03-ai-food-scan-review.webp",
+      imageAlt: "LocalFit AI Food Scanner meal nutritional review",
+      assetNote: "",
     },
     {
       id: "03",
-      title: "Mobile & responsive view",
+      title: "AI Nutrition Assistant",
       caption:
-        "[Placeholder — awaiting mobile product capture or responsive layout showcase.]",
-      imageUrl: null,
-      imageAlt: "LocalFit mobile interface placeholder",
-      assetNote: "Awaiting mobile screenshot",
+        "AI nutrition assistant helping users make healthier lifestyle decisions with regional food awareness.",
+      imageUrl: "/images/localfit/02-ai-nutrition-assistant.webp",
+      imageAlt: "LocalFit AI Nutrition Assistant interface",
+      assetNote: "",
+    },
+    {
+      id: "04",
+      title: "Food Tracker & Regional Foods",
+      caption:
+        "Supporting nutrition and macro tracking tailored to everyday Coastal Uttara Kannada cuisine.",
+      imageUrl: "/images/localfit/04-regional-foods.webp",
+      imageAlt: "LocalFit Regional Foods coastal dishes catalog",
+      assetNote: "",
     },
   ],
-  techStack: ["[Placeholder — awaiting verified stack]"],
+  techStack: ["Verified stack details pending"],
   challenges:
-    "[Placeholder — awaiting verified engineering or product challenges encountered while building LocalFit.]",
+    "Key challenges included regional food awareness limitations, cumbersome nutrition tracking flows, fragmented fitness and health workflows, and building a secure backend architecture with thorough testing.",
   honestLimitations:
-    "Product copy, technical details, screenshots, and external links are intentionally omitted until verified by Syed Mutaib.",
+    "Outcome: LocalFit is publicly deployed and currently available for testing. No commercial or user-volume metrics are claimed. Verified live/repository URLs and verified technology stack details are not yet added.",
   links: {
     live: {
       label: "Live website",
       url: null,
-      placeholderNote: "Awaiting verified live URL",
+      placeholderNote: "Publicly deployed for testing (URL pending)",
     },
     github: {
       label: "GitHub repository",

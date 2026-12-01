@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getPublicProjects } from "@/lib/data/cms-public";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-    "http://localhost:3000";
+  const baseUrl = getPublicSiteUrl();
 
   const projects = await getPublicProjects();
 

@@ -12,10 +12,8 @@ interface SpatialPlateProps {
 }
 
 /**
- * Elevated Warm-Light architectural plate with optional CSS perspective tilt.
- * Outer wrapper accepts grid/layout classes (e.g. lg:col-span-7);
- * inner plate receives surface, padding, and hairline styling.
- * Tilt automatically disables on touch devices and reduced-motion.
+ * Elevated Dark Atelier architectural plate with subtle top rim-highlight
+ * and mouse-only CSS perspective tilt (auto-disabled on touch & reduced-motion).
  */
 export function SpatialPlate({
   folio,
@@ -65,23 +63,28 @@ export function SpatialPlate({
             ? {
                 transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
                 transition:
-                  "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  "transform 240ms cubic-bezier(0.22, 1, 0.36, 1)",
+                boxShadow:
+                  "inset 0 1px 0 rgba(240, 238, 232, 0.06), var(--shadow-sm)",
               }
-            : undefined
+            : {
+                boxShadow:
+                  "inset 0 1px 0 rgba(240, 238, 232, 0.05), var(--shadow-sm)",
+              }
         }
-        className={`h-full rounded-[16px] bg-plate p-6 hairline-border shadow-[var(--shadow-sm)] ${plateClassName}`}
+        className={`h-full rounded-[12px] bg-plate/90 backdrop-blur-sm p-6 hairline-border ${plateClassName}`}
       >
         {(folio || label) && (
           <div className="mb-4 flex items-center justify-between gap-4 hairline-b pb-3">
             {folio ? (
-              <span className="font-mono text-[12px] leading-4 text-ink-muted tabular">
+              <span className="font-mono text-[12px] leading-4 text-amber-accent tabular">
                 {folio}
               </span>
             ) : (
               <span />
             )}
             {label && (
-              <span className="text-[12px] leading-4 text-ink-muted">
+              <span className="font-mono text-[12px] leading-4 text-ink-muted">
                 {label}
               </span>
             )}

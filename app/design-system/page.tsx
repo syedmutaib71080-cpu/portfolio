@@ -8,13 +8,13 @@ import { SpatialPlate } from "@/components/spatial/SpatialPlate";
 import { LocalFitStagePrototype } from "@/components/spatial/LocalFitStagePrototype";
 
 const COLOR_TOKENS = [
-  { name: "Page", hex: "#f7f4ee", className: "bg-page" },
-  { name: "Plate", hex: "#fdfbf7", className: "bg-plate" },
-  { name: "Raised", hex: "#efe9df", className: "bg-raised" },
-  { name: "Primary ink", hex: "#1f1b16", className: "bg-ink" },
-  { name: "Secondary ink", hex: "#5e554a", className: "bg-ink-secondary" },
-  { name: "Muted ink", hex: "#6e655a", className: "bg-ink-muted" },
-  { name: "Accent", hex: "#b84318", className: "bg-accent" },
+  { name: "Page", hex: "#07080a", className: "bg-page" },
+  { name: "Plate", hex: "#0d0f14", className: "bg-plate" },
+  { name: "Raised", hex: "#141720", className: "bg-raised" },
+  { name: "Primary ink", hex: "#f0eee8", className: "bg-ink" },
+  { name: "Secondary ink", hex: "#a1a6b3", className: "bg-ink-secondary" },
+  { name: "Cobalt accent", hex: "#3b82f6", className: "bg-accent" },
+  { name: "Amber accent", hex: "#e59a38", className: "bg-amber-accent" },
 ] as const;
 
 export default function DesignSystemPage() {

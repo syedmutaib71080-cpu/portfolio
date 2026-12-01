@@ -232,3 +232,10 @@ Do not call the portfolio release-ready just because it looks attractive or buil
 **Prompt:** Inspect Git state, harden `.gitignore` against secrets and build artifacts, initialize Git if needed, audit staged files before creating the initial commit, prepare verified-vs-draft content notes (`docs/CONTENT_DRAFTS.md`) without inventing claims, and establish the `public/images/` asset directory structure.
 
 **Exit gate:** Git initialized and clean initial commit created (with commit hash recorded), `.gitignore` audited, `public/images/` structure and `docs/CONTENT_DRAFTS.md` created, `docs/PROJECT_STATUS.md` updated.
+
+
+## PHASE 17 — Owner content review and asset collection
+
+**Prompt:** Review all draft content and workspace documentation; distinguish verified facts, unconfirmed drafts, and missing information; produce a concise owner-review document with exact screenshot specifications and a prioritized asset collection plan without fabricating any facts or changing the design.
+
+**Exit gate:** `docs/OWNER_REVIEW.md` created with approve/correct/reject prompts, exact LocalFit and TableVision AI screenshot specs, prioritized asset plan, and `docs/PROJECT_STATUS.md` updated.

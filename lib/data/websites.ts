@@ -8,6 +8,7 @@ export interface WebsiteEntry {
     alt: string;
     note: string;
   };
+  linkOnly?: boolean;
   liveUrl: string | null;
   techStack: string[];
   isFeatured: boolean;
@@ -35,14 +36,65 @@ export interface ExperimentEntry {
 }
 
 /**
- * Verified website entries.
- * Intentionally empty until Syed Mutaib supplies real websites or adds them via the Phase 10 CMS.
+ * Three separate link-only demo website projects (without screenshots).
  */
-export const WEBSITES_DATA: readonly WebsiteEntry[] = [];
+export const WEBSITES_DATA: readonly WebsiteEntry[] = [
+  {
+    id: "site-murdeshwar-taxis",
+    name: "Murdeshwar Taxis",
+    description:
+      "A website concept designed to attract potential customers for a local taxi and travel service.",
+    context: "Demo project · Built with Google Antigravity",
+    previewImage: {
+      url: null,
+      alt: "",
+      note: "",
+    },
+    linkOnly: true,
+    liveUrl: "https://murdeshwaretaxis.netlify.app/",
+    techStack: [],
+    isFeatured: false,
+    displayOrder: 1,
+    isVisible: true,
+  },
+  {
+    id: "site-demo-2",
+    name: "Demo website 02",
+    description: "Link-only demo website.",
+    context: "Demo project",
+    previewImage: {
+      url: null,
+      alt: "",
+      note: "",
+    },
+    linkOnly: true,
+    liveUrl: "https://profound-sprite-e0590d.netlify.app/",
+    techStack: [],
+    isFeatured: false,
+    displayOrder: 2,
+    isVisible: true,
+  },
+  {
+    id: "site-demo-3",
+    name: "Demo website 03",
+    description: "Link-only demo website.",
+    context: "Demo project",
+    previewImage: {
+      url: null,
+      alt: "",
+      note: "",
+    },
+    linkOnly: true,
+    liveUrl: "https://unrivaled-malasada-4e7190.netlify.app/",
+    techStack: [],
+    isFeatured: false,
+    displayOrder: 3,
+    isVisible: true,
+  },
+];
 
 /**
  * Verified experiment entries.
- * Intentionally empty until Syed Mutaib supplies real experiments or adds them via the Phase 10 CMS.
  */
 export const EXPERIMENTS_DATA: readonly ExperimentEntry[] = [];
 

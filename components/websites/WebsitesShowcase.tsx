@@ -98,35 +98,37 @@ export function WebsitesShowcase({
                       site.isFeatured ? "lg:grid-cols-12 lg:items-center" : ""
                     }`}
                   >
-                    <div className={site.isFeatured ? "lg:col-span-7" : ""}>
-                      {site.previewImage.url ? (
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-raised hairline-border">
-                          <Image
-                            src={site.previewImage.url}
-                            alt={site.previewImage.alt}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 680px"
-                            className="object-cover"
-                          />
-                        </div>
-                      ) : (
-                        <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[10px] bg-raised p-6 text-center hairline-border">
-                          <ImageOff
-                            size={18}
-                            strokeWidth={1.5}
-                            className="text-ink-muted"
-                            aria-hidden="true"
-                          />
-                          <p className="font-mono text-[12px] text-ink-muted">
-                            {site.previewImage.note}
-                          </p>
-                        </div>
-                      )}
-                    </div>
+                    {!site.linkOnly && (
+                      <div className={site.isFeatured ? "lg:col-span-7" : ""}>
+                        {site.previewImage.url ? (
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-raised hairline-border">
+                            <Image
+                              src={site.previewImage.url}
+                              alt={site.previewImage.alt}
+                              fill
+                              sizes="(max-width: 1024px) 100vw, 680px"
+                              className="object-cover"
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded-[10px] bg-raised p-6 text-center hairline-border">
+                            <ImageOff
+                              size={18}
+                              strokeWidth={1.5}
+                              className="text-ink-muted"
+                              aria-hidden="true"
+                            />
+                            <p className="font-mono text-[12px] text-ink-muted">
+                              {site.previewImage.note}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
 
                     <div
                       className={`space-y-4 ${
-                        site.isFeatured ? "lg:col-span-5" : ""
+                        site.isFeatured && !site.linkOnly ? "lg:col-span-5" : "lg:col-span-12"
                       }`}
                     >
                       <div className="space-y-2">
@@ -159,7 +161,8 @@ export function WebsitesShowcase({
                           href={site.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-11 md:h-9 items-center gap-1.5 rounded-[8px] bg-ink px-4 text-[13px] font-medium text-plate transition-colors duration-150 hover:bg-ink/90"
+                          data-cursor="open"
+                          className="inline-flex h-11 md:h-9 items-center gap-1.5 rounded-[8px] bg-ink px-4 text-[13px] font-medium text-page transition-colors duration-150 hover:bg-ink/90"
                         >
                           <span>Visit website</span>
                           <ArrowUpRight
